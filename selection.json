@@ -1,0 +1,357 @@
+{
+  "files": {
+    "experiment.yaml": "933d63758e3ba7e01ae1982b3552577ccd406f559b0a2125ec26056032d193f0",
+    "sources.yaml": "e2872450fdef11a5a53590de721bd89e3743795943dd5cd3c60d67954bf05566",
+    "snapshot.json": "39c791da3b09889e6789beb5f65dee5632e54ee8c9488a7ea3a22ec5a51cc5a7",
+    "EXPERIMENT_PROTOCOL.md": "4f580c2493abeb1ea91a39bc5b823325cb4c1459dba19282f5af76c5b8522ac1",
+    "uv.lock": "3aac32505eae7fa7b80806dacde0a1f34f9e1ab8df64eaec7f63e1e7dc56f455"
+  },
+  "winner": "E08",
+  "models": {
+    "E01": {
+      "family": "persistence"
+    },
+    "E02": {
+      "family": "seasonal"
+    },
+    "E03": {
+      "family": "linear",
+      "mode": "change",
+      "params": {},
+      "features": [
+        "last",
+        "prior",
+        "mean6",
+        "sd6",
+        "mom1",
+        "mom3",
+        "seasonal",
+        "sin",
+        "cos"
+      ]
+    },
+    "E04": {
+      "family": "linear",
+      "mode": "change",
+      "params": {},
+      "features": [
+        "last",
+        "prior",
+        "mean6",
+        "sd6",
+        "mom1",
+        "mom3",
+        "seasonal",
+        "sin",
+        "cos",
+        "DCOILBRENTEU_1m",
+        "DCOILBRENTEU_3m",
+        "DCOILWTICO_1m",
+        "DCOILWTICO_3m",
+        "DEXINUS_1m",
+        "DEXINUS_3m",
+        "DHHNGSP_1m",
+        "DHHNGSP_3m",
+        "GPR_1m",
+        "GPR_3m"
+      ]
+    },
+    "E05": {
+      "family": "ridge",
+      "mode": "change",
+      "params": {
+        "alpha": 100
+      },
+      "features": [
+        "last",
+        "prior",
+        "mean6",
+        "sd6",
+        "mom1",
+        "mom3",
+        "seasonal",
+        "sin",
+        "cos"
+      ]
+    },
+    "E06": {
+      "family": "ridge",
+      "mode": "change",
+      "params": {
+        "alpha": 100
+      },
+      "features": [
+        "last",
+        "prior",
+        "mean6",
+        "sd6",
+        "mom1",
+        "mom3",
+        "seasonal",
+        "sin",
+        "cos",
+        "DCOILBRENTEU_1m",
+        "DCOILBRENTEU_3m",
+        "DCOILWTICO_1m",
+        "DCOILWTICO_3m",
+        "DEXINUS_1m",
+        "DEXINUS_3m",
+        "DHHNGSP_1m",
+        "DHHNGSP_3m",
+        "GPR_1m",
+        "GPR_3m"
+      ]
+    },
+    "E07": {
+      "family": "forest",
+      "mode": "change",
+      "params": {
+        "max_depth": 3
+      },
+      "features": [
+        "last",
+        "prior",
+        "mean6",
+        "sd6",
+        "mom1",
+        "mom3",
+        "seasonal",
+        "sin",
+        "cos"
+      ]
+    },
+    "E08": {
+      "family": "forest",
+      "mode": "change",
+      "params": {
+        "max_depth": 6
+      },
+      "features": [
+        "last",
+        "prior",
+        "mean6",
+        "sd6",
+        "mom1",
+        "mom3",
+        "seasonal",
+        "sin",
+        "cos",
+        "DCOILBRENTEU_1m",
+        "DCOILBRENTEU_3m",
+        "DCOILWTICO_1m",
+        "DCOILWTICO_3m",
+        "DEXINUS_1m",
+        "DEXINUS_3m",
+        "DHHNGSP_1m",
+        "DHHNGSP_3m",
+        "GPR_1m",
+        "GPR_3m"
+      ]
+    },
+    "E09": {
+      "family": "xgb",
+      "mode": "change",
+      "params": {
+        "max_depth": 2
+      },
+      "features": [
+        "last",
+        "prior",
+        "mean6",
+        "sd6",
+        "mom1",
+        "mom3",
+        "seasonal",
+        "sin",
+        "cos"
+      ]
+    },
+    "E10": {
+      "family": "xgb",
+      "mode": "change",
+      "params": {
+        "max_depth": 2
+      },
+      "features": [
+        "last",
+        "prior",
+        "mean6",
+        "sd6",
+        "mom1",
+        "mom3",
+        "seasonal",
+        "sin",
+        "cos",
+        "DCOILBRENTEU_1m",
+        "DCOILBRENTEU_3m",
+        "DCOILWTICO_1m",
+        "DCOILWTICO_3m",
+        "DEXINUS_1m",
+        "DEXINUS_3m",
+        "DHHNGSP_1m",
+        "DHHNGSP_3m",
+        "GPR_1m",
+        "GPR_3m"
+      ]
+    },
+    "A01": {
+      "family": "ridge",
+      "mode": "change",
+      "params": {
+        "alpha": 100
+      },
+      "features": [
+        "last",
+        "prior",
+        "mean6",
+        "sd6",
+        "mom1",
+        "mom3",
+        "seasonal",
+        "sin",
+        "cos",
+        "DCOILWTICO_1m",
+        "DCOILWTICO_3m",
+        "DEXINUS_1m",
+        "DEXINUS_3m",
+        "DHHNGSP_1m",
+        "DHHNGSP_3m",
+        "GPR_1m",
+        "GPR_3m"
+      ]
+    },
+    "A02": {
+      "family": "ridge",
+      "mode": "change",
+      "params": {
+        "alpha": 100
+      },
+      "features": [
+        "last",
+        "prior",
+        "mean6",
+        "sd6",
+        "mom1",
+        "mom3",
+        "seasonal",
+        "sin",
+        "cos",
+        "DCOILBRENTEU_1m",
+        "DCOILBRENTEU_3m",
+        "DEXINUS_1m",
+        "DEXINUS_3m",
+        "DHHNGSP_1m",
+        "DHHNGSP_3m",
+        "GPR_1m",
+        "GPR_3m"
+      ]
+    },
+    "A03": {
+      "family": "ridge",
+      "mode": "change",
+      "params": {
+        "alpha": 100
+      },
+      "features": [
+        "last",
+        "prior",
+        "mean6",
+        "sd6",
+        "mom1",
+        "mom3",
+        "seasonal",
+        "sin",
+        "cos",
+        "DCOILBRENTEU_1m",
+        "DCOILBRENTEU_3m",
+        "DCOILWTICO_1m",
+        "DCOILWTICO_3m",
+        "DHHNGSP_1m",
+        "DHHNGSP_3m",
+        "GPR_1m",
+        "GPR_3m"
+      ]
+    },
+    "A04": {
+      "family": "ridge",
+      "mode": "change",
+      "params": {
+        "alpha": 100
+      },
+      "features": [
+        "last",
+        "prior",
+        "mean6",
+        "sd6",
+        "mom1",
+        "mom3",
+        "seasonal",
+        "sin",
+        "cos",
+        "DCOILBRENTEU_1m",
+        "DCOILBRENTEU_3m",
+        "DCOILWTICO_1m",
+        "DCOILWTICO_3m",
+        "DEXINUS_1m",
+        "DEXINUS_3m",
+        "GPR_1m",
+        "GPR_3m"
+      ]
+    },
+    "A05": {
+      "family": "ridge",
+      "mode": "change",
+      "params": {
+        "alpha": 100
+      },
+      "features": [
+        "last",
+        "prior",
+        "mean6",
+        "sd6",
+        "mom1",
+        "mom3",
+        "seasonal",
+        "sin",
+        "cos",
+        "DCOILBRENTEU_1m",
+        "DCOILBRENTEU_3m",
+        "DCOILWTICO_1m",
+        "DCOILWTICO_3m",
+        "DEXINUS_1m",
+        "DEXINUS_3m",
+        "DHHNGSP_1m",
+        "DHHNGSP_3m"
+      ]
+    },
+    "S01": {
+      "family": "ridge",
+      "mode": "change",
+      "params": {
+        "alpha": 100
+      },
+      "features": [
+        "last",
+        "prior",
+        "mean6",
+        "sd6",
+        "mom1",
+        "mom3",
+        "seasonal",
+        "sin",
+        "cos",
+        "DCOILBRENTEU_1m",
+        "DCOILBRENTEU_3m",
+        "DCOILWTICO_1m",
+        "DCOILWTICO_3m",
+        "DEXINUS_1m",
+        "DEXINUS_3m",
+        "DHHNGSP_1m",
+        "DHHNGSP_3m",
+        "GPR_1m",
+        "GPR_3m"
+      ]
+    }
+  },
+  "radius": 14.160882620647328
+}
