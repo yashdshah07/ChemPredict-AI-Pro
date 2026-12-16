@@ -1,0 +1,15 @@
+[project]
+name = "chempredict"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+ "numpy>=2,<2.4","pandas>=2.2,<3","scikit-learn>=1.6,<1.9","xgboost>=3,<3.3","shap>=0.49,<0.52",
+ "plotly>=6,<7","streamlit>=1.52,<2","pyarrow","pyyaml","openpyxl","joblib","requests","tabulate",
+]
+[dependency-groups]
+dev = ["pytest","ruff","ipykernel","nbformat","nbclient"]
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+[tool.pytest.ini_options]
+testpaths = ["tests"]

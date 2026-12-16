@@ -1,0 +1,19 @@
+snapshot: '20261216'
+target: WPU0614
+units: Index 1982=100
+frequency: monthly
+origin: calendar month end
+horizon: 1
+train_start: '2008-05-01'
+validation: ['2016-02-01','2021-10-01']
+selection_asof: '2021-11-30'
+test: ['2022-01-01','2026-06-01']
+preview_issue: '2026-12-16'
+min_daily: 15
+seed: 42
+threads: 2
+search:
+  linear: [{}]
+  ridge: [{alpha: 10}, {alpha: 100}]
+  forest: [{max_depth: 3}, {max_depth: 6}]
+  xgb: [{max_depth: 2}, {max_depth: 3}]

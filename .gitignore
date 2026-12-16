@@ -1,0 +1,12 @@
+.bootstrap/
+.venv*/
+__pycache__/
+*.egg-info/
+.*cache/
+.DS_Store
+.env*
+data/
+artifacts/
+*.log
+.ipynb_checkpoints/
+.streamlit/secrets.toml

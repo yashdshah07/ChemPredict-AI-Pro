@@ -1,0 +1,3 @@
+# Project log
+## M1 • foundation underway
+Empty independent directory verified via pwd -P, ls, permissions, git status. No other project accessed. Darwin arm64 macOS 27.2.1 M5 16 GiB, default Python 3.15.2, 3.14 also installed. git init -b main. Local .bootstrap venv installed uv 0.13.16. uv python install 3.12 --no-bin and uv sync succeeded with Python 3.12.16 and existing libomp. Web research and direct HTTPS available. Six original downloads complete with metadata in data/raw/20261216. BLS archive direct curl 403, ALFRED vintage exports worked. Early gas coverage precludes reliable means in some months. Use 2008 onward. Next verify vintage batches and test integration before training. No scores yet.

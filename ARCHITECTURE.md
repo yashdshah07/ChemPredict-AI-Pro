@@ -1,0 +1,4 @@
+# Local architecture
+Run from the repository root. sources.yaml supplies names and units. ingest.py acquires six latest histories. vintages.py batches twelve ALFRED dates per request and streams monthly Stata members from GPR archives. Raw bytes stay under data/raw with SHA-256 metadata. Processing builds monthly data and availability evidence in data/interim. Features and as-of training label matrices go in data/processed.
+
+Experiment code reads these tables, fits separate pipelines at each origin and writes locally under artifacts. Markdown reports record aggregate findings. The presentation layer consumes saved tables only. Git carries code, configuration, lockfile, audit evidence and snapshot hashes. Local data can survive a fresh virtual environment. Treat serialized models as trusted local output only.
