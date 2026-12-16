@@ -7,3 +7,9 @@ Foundation 6abdf23. Verified sources and timing in DATA_SOURCES.md, experiment.y
 
 ## M2 • selection locked
 At c5fa0bd ran /usr/bin/time -l make train. Validation only, 20.26 s, 214745088 bytes max RSS. E08 MAE 9.4884 vs E10 9.5137 and persistence 11.5754. Selected E08 using validation MAE. See reports/validation_trials.csv and selection.json including protocol hashes. No test scores consulted. Next run make backtest explain report.
+
+## M2 • passed, approximate availability
+Locked 3ae5dec before make backtest. All 16 specifications on 54 identical months, 864 scored rows at artifacts/backtest.csv. E08 MAE 10.703, RMSE 13.822 vs E01 MAE 12.479. All labels checked against issue vintages. Refit replay and artifact tests added. Next diagnostics below.
+
+## M3 • passed, inference conditional
+Ran make explain report, Ruff and pytest -q, 29 passed. Numerical SHAP reconciliation succeeded for E08, E06 and E10. See EXPERIMENTS.md and reports/{performance,explainability,limitations}. E08 gain 14.23%, uncertainty includes no gain. E06 test MAE 9.665, delayed E06 11.516. Nominal 80% band covered 75.9%. No reliable interval claimed. January preview 319.788. Keep E08. Next implement app.py with saved tables and smoke tests.

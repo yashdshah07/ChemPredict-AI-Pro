@@ -1,0 +1,6 @@
+# Model limitations
+- Only one US producer-price basket. Product quality, FX exposure, contract terms, taxes, transport and local margins prevent translating its output to business costs.
+- Early features are reconstructed. The pre-archive GPR proxy includes hindsight from vintage and methodology changes. Validation rankings can be biased. The test uses archived inputs but earlier reconstructed training rows remain. ALFRED records availability by a date, not exact publication times. Latest scoring truth may still change.
+- Fifty-four overlapping forecasts span few independent shocks. Oil indicators are correlated. A change in forest depth confounds the matched family comparison. No causal or significance claims. Lagged residuals, changing variance and the small validation margin all undermine stability.
+- The nominal 80% validation-error band covered 41 of 54 observations. It reuses validation and does not establish exchangeability or a reliable prediction interval. The early preview was issued before month end and could differ from a later run. No validated interval for this early timing.
+- This study is now retrospective. Any revised specification needs new untouched outcomes. Archive access and data redistribution terms can change.
