@@ -164,6 +164,6 @@ def prepare():
     inventory()
     current = latest()
     for k in sources:
-        x = archive(k)
+        x = archive(k).loc[:, :"2026-11"].reindex(current.index)
         x[pd.Timestamp(cfg["preview_issue"])] = current[k]
         x.to_parquet(interim / f"{k}.parquet")

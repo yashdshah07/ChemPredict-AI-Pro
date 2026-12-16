@@ -100,7 +100,9 @@ def build(delay=0):
             (log.series == target)
             & (log.observation + pd.offsets.MonthEnd(2) < log.issue)
         ]
-        with (reports / "quality.md").open("a") as f:
+        quality = reports / "quality.md"
+        quality.write_text(quality.read_text().split("\n## Forecast design")[0])
+        with quality.open("a") as f:
             f.write(
                 "\n## Forecast design\n\n"
                 + log.groupby("series")
@@ -108,11 +110,11 @@ def build(delay=0):
                 .rename(columns={"sum": "proxy rows"})
                 .to_markdown()
                 + "\n\nDelayed PPI origins\n\n"
-                + delayed[["issue", "observation", "available_by"]].to_markdown(
-                    index=False
-                )
+                + delayed[["issue", "observation", "available_by"]]
+                .astype(str)
+                .to_markdown(index=False)
                 + "\n\nMissing feature counts before fold-local median replacement\n\n"
-                + x.isna().to_frame("missing").to_markdown()
+                + x.isna().sum().to_frame("missing").to_markdown()
                 + "\n"
             )
     return x
