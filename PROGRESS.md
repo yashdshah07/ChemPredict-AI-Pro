@@ -13,3 +13,6 @@ Locked 3ae5dec before make backtest. All 16 specifications on 54 identical month
 
 ## M3 • passed, inference conditional
 Ran make explain report, Ruff and pytest -q, 29 passed. Numerical SHAP reconciliation succeeded for E08, E06 and E10. See EXPERIMENTS.md and reports/{performance,explainability,limitations}. E08 gain 14.23%, uncertainty includes no gain. E06 test MAE 9.665, delayed E06 11.516. Nominal 80% band covered 75.9%. No reliable interval claimed. January preview 319.788. Keep E08. Next implement app.py with saved tables and smoke tests.
+
+## M4 • passed
+At ef2e92a research checkpoint, implemented app.py, dashboard.py, style.css and Streamlit configuration. make dashboard on localhost, Playwright 1.66.0 in an isolated uv tool environment with Chrome 159, tests/browser_smoke.py navigated all views, captured docs/screenshots and exercised CSV controls. Improved sidebar wrapping and mobile capture after inspection. Initial AppTest resolved tests/app.py and failed (1 failure, 29 passed). Fixed test entry path. make test now 30 passed and Ruff clean. No retraining in UI. Next verify clean environment and archival replay.
