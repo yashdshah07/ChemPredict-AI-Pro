@@ -15,3 +15,9 @@ test:
 	$(BIN)/pytest -q
 dashboard:
 	$(BIN)/streamlit run app.py --server.address localhost --server.headless true
+.PHONY: restore
+restore:
+	$(BIN)/python -m chempredict.restore
+.PHONY: verify
+verify:
+	shasum -a 256 -c reports/replay.sha256

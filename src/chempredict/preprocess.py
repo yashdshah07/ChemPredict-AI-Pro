@@ -24,6 +24,14 @@ for folder in [interim, processed, out, reports]:
 
 
 def acquire():
+    if (
+        cfg["snapshot"] == "20261216"
+        and not (raw / cfg["snapshot"] / "manifest.json").exists()
+    ):
+        from .restore import restore
+
+        restore()
+        return
     collect(cfg["snapshot"])
     vintages.collect()
 
@@ -34,7 +42,7 @@ def inventory():
     for name, url in vintages.urls():
         f = raw / "vintages" / name
         meta = json.loads(Path(str(f) + ".json").read_text())
-        if meta["url"] != url or digest(f) != meta["sha256"]:
+        if meta["url"] not in (url, vintages.pin(url)) or digest(f) != meta["sha256"]:
             raise ValueError(name)
         files[name] = meta
     hashes = {name: row["sha256"] for name, row in files.items()}
@@ -88,11 +96,25 @@ def latest():
     folder = raw / cfg["snapshot"]
     details = []
     frames = {}
+    prints = []
     for key, r in verify(folder).items():
         f = folder / r["file"]
         x = read_gpr(f) if key == "GPR" else fred(f, key)
         m = monthly(x, key).loc[:"2026-11"]
         frames[key] = m
+        name, publisher, unit, frequency = sources[key]
+        last = x.last_valid_index()
+        prints.append(
+            [
+                name,
+                publisher,
+                frequency,
+                last.strftime("%b %Y" if frequency == "monthly" else "%d %b %Y"),
+                x.loc[last],
+                unit,
+                r["modified"],
+            ]
+        )
         details.append(
             [
                 key,
@@ -104,6 +126,18 @@ def latest():
                 sources[key][2],
             ]
         )
+    pd.DataFrame(
+        prints,
+        columns=[
+            "Series",
+            "Publisher",
+            "Frequency",
+            "Observation",
+            "Value",
+            "Unit",
+            "File modified (GMT)",
+        ],
+    ).to_csv(interim / "prints.csv", index=False)
     q = pd.DataFrame(
         details,
         columns=[

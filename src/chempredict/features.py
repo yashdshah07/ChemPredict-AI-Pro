@@ -24,16 +24,17 @@ def inputs(v, issue, key, delay=0):
         available = obs + pd.offsets.MonthEnd(2 + int(risk))
     else:
         available = date
-    if available > issue or obs >= issue:
+    publication = (
+        pd.Timestamp(published.get(str(obs)[:7], pd.NaT)) if key == target else pd.NaT
+    )
+    if available > issue or obs >= issue or publication > issue:
         raise ValueError("Unavailable input")
     end = obs if key in (target, "GPR") else cutoff.start_time
     history = x.reindex(pd.date_range(end=end, periods=13, freq="MS"))
     return history, {
         "series": key,
         "observation": obs,
-        "publication": pd.Timestamp(published.get(str(obs)[:7], pd.NaT))
-        if key == target
-        else pd.NaT,
+        "publication": publication,
         "available_by": available,
         "vintage": date,
         "reconstructed": proxy,

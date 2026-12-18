@@ -12,6 +12,10 @@ from urllib3.util.retry import Retry
 from .ingest import digest, raw, sources
 
 
+def pin(url):
+    return url.replace("/master/", "/6049d8c6c5f5e86d4b7605209e72fc9371d28a9d/")
+
+
 def urls():
     for year in range(2021, 2027):
         yield (
@@ -45,6 +49,7 @@ def fetch(pair):
                 )
             ),
         )
+        url = pin(url)
         r = s.get(url, timeout=80)
         if not r.ok or not r.content.startswith(
             b"observation_date," if name.endswith(".csv") else b"\xfd7zXZ"
@@ -66,7 +71,7 @@ def fetch(pair):
         )
         print(name, len(r.content), flush=True)
     rec = json.loads(meta.read_text())
-    if digest(file) != rec["sha256"] or rec["url"] != url:
+    if digest(file) != rec["sha256"] or rec["url"] not in (url, pin(url)):
         raise ValueError(name)
     return True
 

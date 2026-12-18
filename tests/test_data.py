@@ -65,3 +65,31 @@ def test_release_delay():
     assert inputs(v, v.columns[0], target)[1]["value"] == 23
     with pytest.raises(ValueError):
         row({target: v}, v.index[0], v.columns[0])
+
+
+def test_publication_guard(monkeypatch):
+    from chempredict.features import published
+
+    v = panel()
+    monkeypatch.setitem(published, "2019-12", "2020-02-05")
+    with pytest.raises(ValueError):
+        inputs(v, v.columns[0], target)
+
+
+def test_recovery_format(tmp_path):
+    from chempredict.restore import normalize
+
+    file = tmp_path / "simulated.csv"
+    file.write_text("observation_date,WPU0614_20261216\n2020-01-01,1.2\n")
+    assert normalize(target, file) == b"observation_date,WPU0614\n2020-01-01,1.200\n"
+    with pytest.raises(ValueError):
+        normalize("DEXINUS", file)
+
+
+def test_future_external_values():
+    v = panel()
+    issue = v.columns[0]
+    m = pd.Timestamp("2020-02-01")
+    a = row({"DHHNGSP": v}, m, issue)[0]
+    v.loc["2020":, :] = 5555
+    assert row({"DHHNGSP": v}, m, issue)[0] == a

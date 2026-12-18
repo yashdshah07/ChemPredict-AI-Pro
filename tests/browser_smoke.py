@@ -30,7 +30,9 @@ with sync_playwright() as api:
         ).inner_text()[:900]
         if name != "sources":
             assert page.locator(".js-plotly-plot").count(), name
-        for button in page.get_by_role("button", name="Export").all():
+        exports = page.get_by_role("button", name="Export").all()
+        assert len(exports) == {"forecast": 1, "performance": 2}.get(name, 0)
+        for button in exports:
             with page.expect_download(timeout=5000) as info:
                 button.click()
             assert info.value.path().stat().st_size > 60

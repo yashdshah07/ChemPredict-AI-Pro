@@ -192,6 +192,12 @@ def overview(m, preview, w, stats):
         "BLS via FRED · Monthly, unadjusted. Daily markets use monthly means. Historical data can be revised. See Data & methodology for publication details."
     )
 
+    with st.expander("Latest source observations & update times"):
+        st.caption(
+            "Raw daily prints may be newer than the completed monthly averages. File timestamps give source freshness. Publication timing is documented under Data & methodology."
+        )
+        st.dataframe(pd.read_csv(I / "prints.csv"), hide_index=True)
+
 
 def history(m):
     k = st.selectbox("Series", list(S), format_func=lambda k: S[k][0])
@@ -361,6 +367,23 @@ def performance(stats, w, bt):
         download(stats.reset_index(), "Export metrics", "metrics")
 
 
+def feature_name(name):
+    base, _, span = name.partition("_")
+    if base in S:
+        return f"{S[base][0]} · {span}"
+    return {
+        "last": "Latest PPI",
+        "prior": "Previous PPI",
+        "mean6": "6M average",
+        "sd6": "6M deviation",
+        "seasonal": "Year-ago PPI",
+        "mom1": "PPI · 1m",
+        "mom3": "PPI · 3m",
+        "sin": "Season · sine",
+        "cos": "Season · cosine",
+    }.get(name, name)
+
+
 def explain(stats, w):
     d = pd.read_csv(A / "shap.csv")
     key = st.selectbox(
@@ -388,7 +411,7 @@ def explain(stats, w):
             r = g.sort_values(var, key=abs).tail(10)
             fig = go.Figure(
                 go.Bar(
-                    y=r.feature,
+                    y=r.feature.map(feature_name),
                     x=r[var],
                     orientation="h",
                     marker_color=[green if x >= 0 else red for x in r[var]],
