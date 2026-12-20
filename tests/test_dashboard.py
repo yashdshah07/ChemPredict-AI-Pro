@@ -19,3 +19,16 @@ def test_navigation_and_export():
             assert len(app.get("plotly_chart")) >= 1
         if i in (2, 3):
             assert len(app.get("download_button")) >= 1
+
+
+@pytest.mark.parametrize("partial", [False, True])
+def test_incomplete_study(tmp_path, monkeypatch, partial):
+    from chempredict import dashboard
+
+    monkeypatch.setattr(dashboard, "A", tmp_path)
+    if partial:
+        (tmp_path / "shap.csv").write_text("id,feature\n")
+        (tmp_path / "preview.csv").touch()
+    app = AppTest.from_file(Path("app.py").resolve()).run()
+    assert not app.exception and not app.button
+    assert "metrics.csv" in app.info[0].value

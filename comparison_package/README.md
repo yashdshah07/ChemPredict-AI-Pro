@@ -1,0 +1,17 @@
+# Data and independent comparison
+
+Use [the protocol](EXPERIMENT_PROTOCOL.md), [configuration](experiment.yaml), [source schema](sources.yaml), [manifest](dataset_manifest.json) and [checksums](snapshot.json). No data redistribution is needed. Keep downloaded bytes local and separate from Git. Obtain all 67 inputs before starting. Record retrieval time in UTC, retain original responses unchanged and verify every final SHA-256 against the filename key. Use a clean destination on retry. Stop on unresolved drift.
+
+1. For each manifest entry download its literal `recovery_url` using HTTPS GET, following redirects, at most two simultaneous requests. The `url` field records the original request and may serve a newer version. Never substitute current data. The five single-series downloads must have the requested December 16, 2026 vintage suffix. Reject other dates, including transient previous-day responses. Keep failed downloads separately.
+2. For entries marked `dated_csv` only, read the two-column CSV with pandas 2.3.3. Require columns observation_date and SERIES_20261216. Remove the date suffix from the header. Write dates unchanged, comma delimiter, no row numbers, UTF-8, LF with final newline, blanks for missing values and fixed decimal places, three for WPU0614, four for DEXINUS and two for the other series. Verify the normalized bytes. No transformation for any other download.
+3. Store the six current histories under `20261216/` and 61 archives under `vintages/` using the keys in the manifest. Check dates for duplicate, invalid or unordered entries. Keep source modification times distinct from publication and availability.
+
+## Dataset schema and credit
+
+- Latest CSV files contain ISO observation_date and a single numeric series. Monthly dates identify month starts. Daily dates include calendar blanks. Empty fields or a dot indicate missing values. Series order, publisher, units and frequency are in sources.yaml. DEXINUS means rupees per US dollar. WPU0614 measures US domestic producer selling prices.
+- 55 ALFRED CSV batches span five series and 2016–2026. Each has observation_date and numeric SERIES_YYYYMMDD columns for January through December month ends, ending November in 2026. Require 131 vintage columns per series. Later unavailable entries are blank. See [ALFRED](https://alfred.stlouisfed.org/) and [FRED](https://fred.stlouisfed.org/series/WPU0614). Credit BLS, EIA and the Federal Reserve Board via the Federal Reserve Bank of St. Louis.
+- GPR.dta and six annual tar.xz archives use Stata monthly date `month` and numeric global recent `GPR` from 1985. Read only `data_gpr_export_YYYYMM.dta` members in memory from October 2021 through November 2026, excluding the missing February 2022. Ignore other series. Credit [Caldara and Iacoviello, Measuring Geopolitical Risk (2022)](https://www.matteoiacoviello.com/gpr.htm), downloaded December 16, 2026. Cite modifications, including timing changes. The recovery URLs pin a repository revision.
+
+## Independent implementation
+
+Use only these six files as the comparison brief. Design and implement your own ingestion, feature construction, estimators and evaluation. Check the two baselines first. Document prior exposure to results, freeze your validation choices and commit your protocol before scoring the holdout. Compare matched monthly keys, actuals and baselines only after both implementations are locked. If prior results were visible, treat the comparison as descriptive.

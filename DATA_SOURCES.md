@@ -13,3 +13,5 @@ FRED distributes all five US series. Series pages give publisher, units and freq
 See reports/quality.md for measured ranges and missing counts. ALFRED vintage dates bound recorded availability. They need not equal first publisher release timestamps. Where individual releases are unknown leave publication fields null. No fixed historical schedule inferred from current update times.
 
 Specific PPI dates recorded from the [BLS delay notice](https://www.bls.gov/bls/2025-lapse-revised-release-dates.htm), [November 2025 release](https://www.bls.gov/news.release/archives/ppi_01142026.htm) and [November 2026 FRED update](https://fred.stlouisfed.org/series/WPU0614). Last date reflects FRED dissemination. ALFRED availability is checked independently.
+
+GPR vintage dates identify archive versions. Some files were saved in the following month. The study assumes access by the buffered forecast issue and leaves publication unknown. In the availability table, `availability_assumed` flags GPR and all reconstructed histories. Even with a buffer, an archive filename or Stata save time cannot prove public access.

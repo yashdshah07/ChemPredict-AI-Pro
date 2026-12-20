@@ -22,6 +22,9 @@ def inputs(v, issue, key, delay=0):
     obs = x.index[-1]
     if proxy:
         available = obs + pd.offsets.MonthEnd(2 + int(risk))
+    elif risk:
+        # The archive month is a version label. Assume access only by issue.
+        available = issue
     else:
         available = date
     publication = (
@@ -36,6 +39,7 @@ def inputs(v, issue, key, delay=0):
         "observation": obs,
         "publication": publication,
         "available_by": available,
+        "availability_assumed": proxy or risk,
         "vintage": date,
         "reconstructed": proxy,
         "value": x.iloc[-1],

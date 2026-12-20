@@ -1,7 +1,7 @@
 # Evidence for portfolio wording
 This implementation was generated and run by an AI coding agent. Ownership of the brief does not demonstrate independent design or implementation skill.
 
-Suggested description pending personal review
+See [verified claims](resume_claims_verified.md) before using the historical description below.
 
 > ChemPredict AI Pro • AI-assisted research project evaluating monthly US chemical PPI forecasts across 54 walk-forward test months. The validation-selected Random Forest reduced test MAE by 14.23% versus persistence in this historical sample. Results varied with input timing.
 

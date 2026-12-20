@@ -1,6 +1,9 @@
 # Model limitations
-- Only one US producer-price basket. Product quality, FX exposure, contract terms, taxes, transport and local margins prevent translating its output to business costs.
-- Early features are reconstructed. The pre-archive GPR proxy includes hindsight from vintage and methodology changes. Validation rankings can be biased. The test uses archived inputs but earlier reconstructed training rows remain. ALFRED records availability by a date, not exact publication times. Latest scoring truth may still change.
-- Fifty-four overlapping forecasts span few independent shocks. Oil indicators are correlated. A change in forest depth confounds the matched family comparison. No causal or significance claims. Lagged residuals, changing variance and the small validation margin all undermine stability.
-- The nominal 80% validation-error band covered 41 of 54 observations. It reuses validation and does not establish exchangeability or a reliable prediction interval. The early preview was issued before month end and could differ from a later run. No validated interval for this early timing.
-- This study is now retrospective. Any revised specification needs new untouched outcomes. Archive access and data redistribution terms can change.
+
+- This AI-assisted retrospective study forecasts WPU0614, the US Basic Organic Chemicals Producer Price Index (1982 = 100). It cannot estimate Indian chemical purchase prices. Product mix, exchange rates, contract terms, taxes and freight differ.
+- Pre-2016 input histories and early geopolitical risk (GPR) observations were reconstructed. Revisions and changes in GPR methodology can introduce hindsight and affect validation rankings. Earlier training rows remain in later fits. Archived dates do not prove exact publication times. The evaluation is approximately point-in-time and lacks full point-in-time certification.
+- All four augmented families had lower sample MAE. After accounting for multiple comparisons the evidence for generalization is inconclusive. The 54 forecasts overlap, errors cluster and the forest comparison also changes depth. Explanations do not establish causation.
+- The nominal 80% band covered 41 of 54 outcomes (75.9%). Validation errors served both selection and calibration. Future coverage is uncertain.
+- The January 2027 experimental early preview was issued December 16, 2026. Month-end test performance and coverage do not validate this earlier timing.
+- Direction compares up, down or unchanged relative to the latest known print. An unchanged prediction scores a hit only against an unchanged outcome. Persistence always predicts unchanged and scored 0% because there were no ties.
+- Future confirmatory studies require fresh outcomes. Archive access and data redistribution terms can change.

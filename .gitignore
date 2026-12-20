@@ -10,3 +10,10 @@ artifacts/
 *.log
 .ipynb_checkpoints/
 .streamlit/secrets.toml
+
+# Local model objects and private keys
+*.joblib
+*.pkl
+*.pickle
+*.pem
+*.key

@@ -177,16 +177,19 @@ def overview(m, preview, w, stats):
         tickers(m)
     with st.container(border=True):
         heading(
-            "Forecast preview",
+            "Experimental early preview",
             f"{families[stats.loc[w, 'family']]} · {w} &nbsp; / &nbsp; Early estimate for {preview.month:%B %Y}",
         )
         cards(
             [
                 ("Forecast · points", f"{preview.prediction:.2f}"),
                 ("From last print", f"{preview.prediction - preview['last']:+.2f}"),
-                ("Test MAE", f"{stats.at[w, 'mae']:.2f}"),
-                ("Test months", int(stats.at[w, "n"])),
+                ("Month-end test MAE", f"{stats.at[w, 'mae']:.2f}"),
+                ("Month-end tests", int(stats.at[w, "n"])),
             ]
+        )
+        st.caption(
+            "Historical scores apply to month-end forecasts. Early issues have not been evaluated."
         )
     st.caption(
         "BLS via FRED · Monthly, unadjusted. Daily markets use monthly means. Historical data can be revised. See Data & methodology for publication details."
@@ -270,7 +273,7 @@ def forecast(m, preview, w, stats, bt):
         ]
     )
     st.caption(
-        f"Early issue {preview.issue:%d %b %Y} · US index points. Month-end test coverage does not validate an early-issue interval."
+        f"Experimental early preview issued {preview.issue:%d %b %Y} · US index points. Month-end accuracy and coverage do not validate this earlier timing."
     )
     a, b = st.columns([1.4, 1])
     with a, st.container(border=True):
@@ -289,7 +292,10 @@ def forecast(m, preview, w, stats, bt):
         )
         plot(fig, 275)
     with b, st.container(border=True):
-        heading("Inputs at issue", "Latest eligible reference periods")
+        heading(
+            "Inputs at issue",
+            "Latest eligible reference periods · no partial December data",
+        )
         d = pd.read_parquet(P / "availability.parquet")
         d = d[d.issue == preview.issue].copy()
         d["Series"] = d.series.map(lambda s: S[s][0])
@@ -298,12 +304,18 @@ def forecast(m, preview, w, stats, bt):
             d[["Series", "Month", "value"]].rename(columns={"value": "Value"}),
             hide_index=True,
         )
+        st.caption(
+            f"Inputs available by {preview.issue:%d %b %Y}. Access by issue is assumed for the {d.loc[d.series == 'GPR', 'vintage'].item():%b %Y} GPR archive."
+        )
+        publication = d.loc[d.series == T, "publication"].item()
+        if pd.notna(publication):
+            st.caption(f"Latest PPI dissemination on {publication:%d %b %Y} via FRED.")
     g = bt[bt.id == w].set_index("month")
     with st.container(border=True):
         coverage = g.actual.between(g.lower, g.upper).mean()
         heading(
-            "Historical forecast errors",
-            f"Nominal 80% empirical band · {coverage:.1%} covered · mean width {(g.upper - g.lower).mean():.2f} points",
+            "Historical month-end errors",
+            f"Nominal 80% validation band · {coverage:.1%} covered over {len(g)} tests · mean width {(g.upper - g.lower).mean():.2f} points · no guarantee",
         )
         plot(
             go.Figure(
@@ -316,7 +328,9 @@ def forecast(m, preview, w, stats, bt):
             ),
             220,
         )
-    download(preview.to_frame().T, "Export selected forecast", "preview")
+    export = preview.to_frame().T.rename_axis("id").reset_index()
+    export["status"] = "Experimental early preview"
+    download(export, "Export selected forecast", "preview")
 
 
 def performance(stats, w, bt):
@@ -332,7 +346,7 @@ def performance(stats, w, bt):
             ("MAE", f"{v.mae:.3f}"),
             ("RMSE", f"{v.rmse:.3f}"),
             ("Direction", f"{v.direction_pct:.1f}%"),
-            ("MAE gain vs persistence", f"{v.gain_pct:+.1f}%"),
+            ("MAE gain vs persistence", f"{v.gain_pct:+.2f}%"),
         ]
     )
     g = bt[bt.id == code].set_index("month")
@@ -464,8 +478,24 @@ def navigate(name):
 
 def render():
     html("<style>" + Path(__file__).with_name("style.css").read_text() + "</style>")
-    if not (A / "shap.csv").exists():
-        st.info("No completed study found. Run make all from the project root.")
+    required = [
+        A / "shap.csv",
+        A / "backtest.csv",
+        A / "metrics.csv",
+        A / "preview.csv",
+        P / "availability.parquet",
+        I / "prints.csv",
+        I / "market.parquet",
+        Path("selection.json"),
+    ]
+    missing = [
+        path.name for path in required if not path.is_file() or not path.stat().st_size
+    ]
+    if missing:
+        st.info(
+            "Study incomplete. Run make all from the project root. Missing or empty files include "
+            + ", ".join(missing)
+        )
         return
     plan = json.loads(Path("selection.json").read_text())
     w = plan["winner"]

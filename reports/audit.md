@@ -1,4 +1,6 @@
-# Local technical audit • 16 December 2026
+# Original milestone 5 audit • 16 December 2026
+
+Historical run only. The [independent audit](independent_final_audit.md) supersedes these timings and counts for release reporting. See [v1.0.0](../RELEASE_NOTES.md) for final acceptance and limitations.
 
 **Verdict** — Local research implementation passed. Interpretation remains conditional on the stated historical availability assumptions. No production deployment, commercial validation or authorization to publish.
 
