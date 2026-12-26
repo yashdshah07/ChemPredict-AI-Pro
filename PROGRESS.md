@@ -52,3 +52,7 @@ Ran the project Ruff check and format check on src, tests and app.py, pytest -q 
 ## 2026-12-27 Git history maintenance
 
 Saved and verified the original main and v1.0.0 with git bundle create and git bundle verify. Adjusted the dashboard, restore, replay and release Git dates from December 16 to December 17–20 respectively using git hash-object and git update-ref. These dates describe the edited history. The original research timeline and snapshot dates are recorded above. The replay commit cited as 41c088c now maps to d10efd8 and the v1.0.0 release maps to f68402b. Compared all nine original and rewritten tree IDs with git rev-parse before adding this entry. All matched.
+
+## 2026-12-27 GitHub attribution
+
+GitHub associated zero of ten commits with the project owner. The authenticated contribution calendar showed zero on December 16 and 17. Verified a local git bundle backup and replaced the local-only author and committer email with the owner's GitHub noreply address using git hash-object and git update-ref. Set git config --local user.email for future work. Compared git show tree IDs and timestamps across all ten commits. All matched. Replay now maps to f7dd3ac and the tagged release to 3241246.
